@@ -1,0 +1,9 @@
+# Screenshots / scene captures / video recordings stay local (not committed)
+scenes/
+gamebot/shots/
+recordings/
+gamebot/passability/out/
+*.png
+*.mp4
+
+gamebot/plugin/bin/
