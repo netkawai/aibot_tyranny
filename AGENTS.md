@@ -23,7 +23,8 @@ Start by reading:
 ## Objective (user request, 2026-12-31)
 
 Defeat the four Archons in a **single playthrough** and **record those four
-battles** (video + game audio), then clear the game (ending/credits):
+battles via Steam overlay** (video + game audio, uploaded to Steam Cloud),
+then clear the game (ending/credits; record only the ending/credits locally):
 
 1. **Bleden Mark (Archon of Shadows)** — Ashweald meeting or Tunon's Court.
 2. **Tunon the Adjudicator (Archon of Justice)** — Final Judgment at Tunon's Court.
@@ -83,8 +84,10 @@ true` so commands work while the terminal is foreground.
 
 Also note: Tyranny is fullscreen D3D9; GDI `CopyFromScreen` and `PrintWindow`
 show the desktop/black instead of the game. Use the bridge `screenshot <abs
-path>` (`Application.CaptureScreenshot`) for stills. For video/audio use the
-recorder in `gamebot/record-video.ps1` (switch to windowed mode if needed; see
+path>` (`Application.CaptureScreenshot`) for stills. For **Archon battles**,
+record via **Steam overlay** and upload to **Steam Cloud** (do not record them
+locally). For the **final ending/credits only**, use the local recorder in
+`gamebot/record-video.ps1` (switch to windowed mode if needed; see
 `gamebot/README.md`).
 
 ## Verify before changing anything
@@ -101,23 +104,29 @@ cd gamebot
 Expected: live `cheatsEnabled=false, achievementsDisabled=false`; current save
 Sizuka L2/L3 at `AR_0803_ScarletChorusCamp` (Easy).
 
-## Video recording requirement (user request, 2026-12-31)
+## Video recording requirement (updated user request, 2027-01-01)
 
-- **Each of the four Archon battles must be recorded** with video + game audio.
-- Start recording before the fight actually begins; verify the file is growing;
-  keep recording through the victory / post-battle dialogue / quest update.
+- **Each of the four Archon battles must be recorded with video + game audio
+  via the Steam overlay** (Steam Game Recording / clip capture) and **uploaded
+  to Steam Cloud**. Do **not** record Archon battles locally.
+- Start the Steam overlay recording before the fight actually begins; verify
+  the overlay/recording is active; keep recording through the victory /
+  post-battle dialogue / quest update; then upload/save the clip to Steam Cloud.
 - **The last part / winning moment is more important than the beginning.**
-  Never keep a recording that lacks the win scene or where characters are not
+  Never keep a clip that lacks the win scene or where characters are not
   visible.
 - **All party members must be visible** during fights: center the camera on the
   party/action before and during the fight. Double-click a party portrait or
   use the bridge to focus.
 - Use **all active party members** in battle (select all), not just the player.
-- QuickTime-compatible output: H.264 Main profile, yuv420p, +faststart; AAC-LC
-  stereo 48 kHz; verify with ffprobe/volumedetect. Save clips in
-  `recordings/` with clear names and note them in `SCENES.md` / `PROGRESS.md`.
-- Delete recordings where the party died, the fight was skipped, or characters
-  were not visible.
+- Delete clips where the party died, the fight was skipped, or characters were
+  not visible.
+- **Local recording is only for the final ending and credits:** use
+  `gamebot/record-video.ps1` (QuickTime-compatible H.264 Main yuv420p +
+  AAC-LC stereo 48 kHz +faststart); verify with ffprobe/volumedetect and keep
+  in `recordings/`. Note clips/links in `SCENES.md` / `PROGRESS.md`.
+- If Steam overlay/Steam Cloud recording cannot be used, report the blocker
+  before an Archon fight rather than falling back to local recording.
 
 ## Party-death analysis rule (same as PoE)
 

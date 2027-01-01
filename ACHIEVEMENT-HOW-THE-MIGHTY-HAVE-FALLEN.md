@@ -39,16 +39,22 @@ Sirin and Cairn do **not** count.
   finish *The Armies in the North* / the ending slides and credits to "clear
   the game".
 
-## Recording requirement (user request)
+## Recording requirement (updated user request, 2027-01-01)
 
-Record each of the four Archon battles with **video + game audio**, with the
-party visible, through the victory / quest-update scene. See `AGENTS.md` and
-`gamebot/record-video.ps1`. Keep clips in `recordings/` with names such as:
+Record each of the four Archon battles with **video + game audio via the
+Steam overlay** (Steam Game Recording / clip capture), with the party visible,
+through the victory / quest-update scene, and **upload the clips to Steam
+Cloud**. Do **not** record the Archon battles locally. See `AGENTS.md`.
 
-- `bleden-mark-win-quicktime.mp4`
-- `tunon-win-quicktime.mp4`
-- `graven-ashe-win-quicktime.mp4`
-- `voices-of-nerat-win-quicktime.mp4`
+- Bleden Mark — Steam overlay clip uploaded to Steam Cloud
+- Tunon the Adjudicator — Steam overlay clip uploaded to Steam Cloud
+- Graven Ashe — Steam overlay clip uploaded to Steam Cloud
+- The Voices of Nerat — Steam overlay clip uploaded to Steam Cloud
+
+**Local recording is only for the final ending and credits** — use
+`gamebot/record-video.ps1` and keep e.g.
+`recordings/ending-credits-quicktime.mp4` (H.264 Main yuv420p + AAC-LC stereo
+48 kHz +faststart; verify with ffprobe/volumedetect).
 
 ## Progress tracker
 

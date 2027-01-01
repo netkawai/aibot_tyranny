@@ -70,7 +70,10 @@ Game install:
 2. Continue the main quest chain from *Taking the Outer Valley* to Act 3,
    keeping all four Archon fights reachable (see
    `ACHIEVEMENT-HOW-THE-MIGHTY-HAVE-FALLEN.md`).
-3. Before each Archon fight: save a checkpoint, start ffmpeg recording
-   (video + game audio), center the camera, fight with the whole party, record
-   through the victory scene, verify the MP4.
-4. Reach the ending/credits and verify *How the Mighty Have Fallen*.
+3. Before each Archon fight: save a checkpoint, start **Steam overlay
+   recording** (video + game audio; verify overlay active), center the camera,
+   fight with the whole party, keep recording through the victory scene, then
+   upload the clip to **Steam Cloud**. Do not record Archon battles locally.
+4. Record only the final ending/credits locally with `record-video.ps1`
+   (QuickTime-compatible MP4; verify), reach the ending/credits, and verify
+   *How the Mighty Have Fallen*.

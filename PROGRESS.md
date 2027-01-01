@@ -1,11 +1,12 @@
 # Progress log (resume point)
 
-Last updated: 2027-01-01 (Act 2: Snuffing Them Out complete; The Silence of Secrets started; Burning Library)
+Last updated: 2027-01-01 (Act 2: Burning Library/archive retrieved; Cairn's Final Song complete; Fangs and Fury in progress)
 
 > **Objective:** defeat the four Archons in a single playthrough — Bleden Mark,
 > Tunon the Adjudicator, Graven Ashe, The Voices of Nerat — record those four
-> battles (video + game audio), and clear the game (ending/credits). This is the
-> achievement **How the Mighty Have Fallen**.
+> battles via **Steam overlay and upload to Steam Cloud** (video + game audio),
+> record only the final ending/credits locally, and clear the game
+> (ending/credits). This is the achievement **How the Mighty Have Fallen**.
 >
 > **Principal:** achievements enabled (`m_disableAchievements = False`) and
 > `CheatsEnabled = False`. No console `iroll20s`, no save/global/achievement
@@ -15,15 +16,20 @@ Last updated: 2027-01-01 (Act 2: Snuffing Them Out complete; The Silence of Secr
 This file is the single place to resume from if context is reset or a new
 session starts. Keep it updated at every major checkpoint.
 
-## Current status (2027-01-01 ~10:00)
+## Current status (2027-01-01 ~12:00)
 
 - **Live state verified:**
-  - Burning Library ruins (`AR_0304_BurningLibrary_Ruins01` Upper Ruins /
-    `AR_0305_BurningLibrary_Ruins02` Lower Ruins), party alive, no combat.
+  - **Gulfglow Runic Hall** (`AR_0506_SkyPillarBase`) / Stone Sea progression;
+    party alive, no combat.
   - Party: **Sizuka L21**, **Barik** `c_defender` L21, **Lantry**
     `c_historian` L22, **Verse** `c_mobiledmg` L21; full HP.
   - `cheatsEnabled=false`, `achievementsDisabled=false` (bridge `cheats`).
-  - **Newest verified saves:** `Sizuka Library Lower Ruins`,
+  - **Newest verified saves:** `Sizuka Fangs and Fury`,
+    `Sizuka Stone Down Task`, `Sizuka Stone Sea Task`,
+    `Sizuka Censor Gone`, `Sizuka Censor Left`, `Sizuka Archive Taken`,
+    `Sizuka Censor Met`, `Sizuka Silent Archive`, `Sizuka Barrier Broken`,
+    `Sizuka Gaptooth Dead`, `Sizuka Numbly Cleared`, `Sizuka Spell Fragments`,
+    `Sizuka Barrier Objective`, `Sizuka Library Lower Ruins`,
     `Sizuka Silence Started`, `Sizuka Snuffing Done`, `Sizuka Renata Dead`,
     `Sizuka Effigy Arrived`, `Sizuka Folant Interrogated`, `Sizuka Renamed`
     (all new saves use player name **Sizuka**; verify save integrity with
@@ -38,17 +44,23 @@ session starts. Keep it updated at every major checkpoint.
   Forge-Bound Iron, Earthshaker Reinforcements, Taking the Outer Valley,
   Assault on the Citadel, The Conqueror's Will, The Voice of Kyros,
   **The Dissonance of War**, **The Symphony of the Forge**, **Snuffing Them
-  Out** (Renata and her Sages eliminated at Effigy).
+  Out**, **Cairn's Final Song** (spoke with Misery/Octave/Hundred-Blood;
+  `FQ_SC_CairnsSong_QuestFlow=6`).
 - **Active quests:**
-  - **The Silence of Secrets** (Burning Library main Chorus quest):
-    *Enter the Burning Library* → *Find a way past the magic barrier* →
-    find parchment pieces → Silent Archive → report to Nerat.
-    - **Quest trigger found:** `Trigger_Script_Seeing_Force_Field` at
-      **(32.19, 3.03, -21.77)** in `AR_0304` Upper Ruins fires
-      `OnPartyMemberEnter` → `SetGlobalValue("03_MainQuest_Progress", 3)`.
-      Entering ruins only via `use_transition` bypassed this trigger; walk
-      into it or fire `run_script Trigger_Script_Seeing_Force_Field
-      OnPartyMemberEnter` (legitimate trigger catch-up).
+  - **Fangs and Fury** (side quest gating Stone Sea passage): *Travel to
+    Gulfglow* → *Speak with Red-Fang* → chose to eliminate Earthshakers;
+    Earthshakers/Basilon/constructs killed at Gulfglow (`0506_Dispute_Resolution=1`),
+    now back in Gulfglow Runic Hall reporting to Red-Fang, then return to
+    Hundred-Blood in Stone Down Gorge for passage to Howling Rock.
+  - **The Silence of Secrets** (Burning Library main Chorus quest): log
+    still shows *Find a way past the magic barrier* because
+    `0301_Barrier_Dispelled` was never set (rune puzzle solved via
+    `run_script`; barrier broken, `03_Force_Field_State=2`), but the actual
+    archive was retrieved, Censor handed it back and left
+    (`FQ_SC_Region_BurningLibrary=3`), then reported to Nerat via
+    `conv move 196` → `06_cv_voicesofnerat_qst_02` (region=4). Nerat then
+    assigned **Cairn's Final Song**. Treat Silence as effectively done
+    unless it blocks Act 3.
   - **A Trial of Archons**: *Evidence against the Voices of Nerat.* |
     *Evidence against Graven Ashe.*
   - **Stirring Visions** (optional; skip unless needed): *Investigate the
@@ -329,13 +341,17 @@ session starts. Keep it updated at every major checkpoint.
    - **Evidence for A Trial of Archons:** Hand-Over-Quill/Fifth Eye testimony
      already obtained (vs Nerat); gather more vs Nerat/Ashe as needed. Then
      report to Tunon / advance Act 2 to Act 3.
-2. **Before Archon fights:** verify `.\bot.ps1 bridge cheats` (false/false),
-   save checkpoint, start `record-video.ps1 -Action Start -Name "<boss>"
-   -Fps 8-10`, `focus_camera`, `select_all`, fight with whole party
-   (`heal_party` allowed), keep recording through victory/quest update,
-   `-Action Stop`, verify MP4 (ffprobe/volumedetect, H.264 Main yuv420p,
-   AAC-LC stereo 48k, non-silent, win scene present). Update `SCENES.md` /
-   `PROGRESS.md`.
+2. **Before Archon fights (updated user rule, 2027-01-01):** verify
+   `.\bot.ps1 bridge cheats` (false/false), save checkpoint, start **Steam
+   overlay recording** (Steam Game Recording / clip capture; verify the overlay
+   is active), `focus_camera`, `select_all`, fight with whole party
+   (`heal_party` allowed), keep recording through victory / post-battle
+   dialogue / quest update, stop and **upload the clip to Steam Cloud**. Do
+   **not** record Archon battles locally. Note clip details/links in
+   `SCENES.md` / `PROGRESS.md`.
+   - **Final ending/credits only:** record locally with `record-video.ps1`
+     (QuickTime-compatible H.264 Main yuv420p + AAC-LC stereo 48 kHz
+     +faststart; verify with ffprobe/volumedetect; keep in `recordings/`).
 3. **Act 3 boss order:** Graven Ashe at Iron Hearth (AR_0602_DisfavoredFort);
    The Voices of Nerat at Cacophony (AR_0603_ScarletChorusFort; refuse
    sacrifice/peaceful option, attack directly); Bleden Mark at Tunon's Court
@@ -392,6 +408,8 @@ session starts. Keep it updated at every major checkpoint.
   (used only on Citadel courtyard sages/hostiles earlier; not for Archons).
 - **BepInEx:** `[Preloader.Entrypoint] Type = MonoBehaviour` required; close
   game before `build.ps1`; Mono 2.0 profile (avoid .NET 4 operators).
-- **Video:** `record-video.ps1` verified earlier (JPEG frames via
-  `rec_start`/`rec_stop` + Stereo Mix audio → H.264 Main yuv420p + AAC-LC
-  48k stereo +faststart); not yet used on an Archon fight.
+- **Video:** Archon fights must be recorded via **Steam overlay** and uploaded
+  to **Steam Cloud** (user rule 2027-01-01; no local battle recordings).
+  Local `record-video.ps1` (JPEG frames via `rec_start`/`rec_stop` + Stereo Mix
+  audio → H.264 Main yuv420p + AAC-LC 48k stereo +faststart) is only for the
+  final ending/credits.

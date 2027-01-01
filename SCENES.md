@@ -54,9 +54,13 @@ bridge (`gamebot/bot.ps1`, screenshots in `scenes/`).
   `.\bot.ps1 bridge 'screenshot C:/absolute/path.png'`, which calls
   `Application.CaptureScreenshot` in the game process (full framebuffer with
   UI). The file appears ~1 s later.
-- For video + audio, use `gamebot/record-video.ps1`; if fullscreen blocks
-  capture, switch to windowed mode first (bridge `windowed 1366 768` or
-  `Screen.SetResolution`). Verify recordings with ffprobe/volumedetect.
+- **Archon battles:** record via **Steam overlay** (Steam Game Recording /
+  clip capture) with video + game audio and upload the clips to **Steam
+  Cloud**; do not record Archon battles locally.
+- **Final ending/credits only:** use local `gamebot/record-video.ps1`; if
+  fullscreen blocks capture, switch to windowed mode first (bridge
+  `windowed 1366 768` or `Screen.SetResolution`). Verify with
+  ffprobe/volumedetect.
 
 ## Verification history
 

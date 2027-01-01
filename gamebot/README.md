@@ -13,7 +13,7 @@ Unity 5.4.4p4 Mono 64-bit). Mirrors the Pillars of Eternity project.
 | `start-game.ps1` | Launch Tyranny if needed, wait for the bridge/main menu, load Continue (or `-LoadSave`), retry if the first load is ignored. |
 | `capture.ps1` | ffmpeg ddagrab one-frame capture (note: ddagrab returned "Desktop duplication access denied" here; prefer bridge `screenshot`). |
 | `Passability.psm1` / `passability.ps1` | Screenshot passability classifier + bridge `walkgrid` comparison and overlay (see `../PASSABILITY.md`). |
-| `record-video.ps1` | Start/stop ffmpeg recording with game audio (adapted from PoE; verify on Tyranny). |
+| `record-video.ps1` | Local start/stop ffmpeg recording with game audio (adapted from PoE; verify on Tyranny). **Use only for final ending/credits**; Archon battles are recorded via Steam overlay and uploaded to Steam Cloud. |
 | `convert-video.ps1` | Re-encode to QuickTime-compatible H.264 Main + AAC-LC MP4. |
 | `plugin/TyrannyBotBridge.cs` | **BepInEx 5 plugin** loaded inside Tyranny (Unity 5.4.4p4 Mono): file bridge, live state, conversations, travel, party helpers, walkmesh probing, screenshots. |
 | `plugin/build.ps1` | Compiles `TyrannyBotBridge.dll` with .NET Framework `csc.exe` and installs it into `BepInEx\plugins\TyrannyBotBridge\`. |
@@ -216,8 +216,11 @@ Original saves are never overwritten by the editor; backups live in
   IFormatProvider + 3 args). Use `ReferenceEquals` and string concatenation.
 - **Fullscreen D3D9 capture:** GDI `CopyFromScreen`/`PrintWindow` see the
   desktop/black; ffmpeg `ddagrab` returned "Desktop duplication access denied".
-  Use bridge `screenshot` (`Application.CaptureScreenshot`). For video, switch
-  to windowed mode (`windowed 1366 768`) and record with ffmpeg; verify.
+  Use bridge `screenshot` (`Application.CaptureScreenshot`). For **Archon
+  battles**, use **Steam overlay recording** and upload to **Steam Cloud**
+  (no local battle recording). For the **final ending/credits only**, switch
+  to windowed mode (`windowed 1366 768`) and record locally with
+  `record-video.ps1`/ffmpeg; verify.
 - **Load timing:** game startup ~30–40 s; Continue load ~25–35 s. `load_last`
   may need a retry. `start-game.ps1` handles both.
 - **Companion keys:** `c_defender` = Barik, `c_historian` = Lantry,

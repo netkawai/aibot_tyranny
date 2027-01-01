@@ -4,7 +4,8 @@ Date: 2026-12-31
 Goal: from the existing save (Scarlet Chorus Camp, Chapter 1, Easy, party
 Sizuka L2 + Barik/Lantry/Verse L3), progress the main quest to Act 3, defeat
 all four Archons (Bleden Mark, Tunon, Graven Ashe, The Voices of Nerat), record
-those four battles, and reach the ending/credits.
+those four battles via Steam overlay and upload to Steam Cloud, record the
+ending/credits locally, and reach the ending/credits.
 
 Principal: achievements enabled, `CheatsEnabled = False`; no console cheats.
 
@@ -14,8 +15,9 @@ Principal: achievements enabled, `CheatsEnabled = False`; no console cheats.
    step; use `globals <filter>` for specific flags.
 2. **No console cheats / no `iroll20s`.** Verify `.\bot.ps1 bridge cheats`
    stays `cheatsEnabled=false, achievementsDisabled=false`.
-3. **Record every Archon battle** with video + game audio; keep the win scene
-   and party visible.
+3. **Record every Archon battle via Steam overlay** (video + game audio,
+   upload to Steam Cloud; no local recording for battles); keep the win scene
+   and party visible. Record only the final ending/credits locally.
 4. **Save a new checkpoint after every major quest step/battle**
    (`save_new "<name>"`) and verify.
 5. **If the party wipes**, update `PARTY-DEATH-ANALYSIS.md` first.
@@ -72,19 +74,21 @@ Current save: Scarlet Chorus Camp, active *Taking the Outer Valley*
 1. **Strike at the Hearth** — speak with the Voices of Nerat at Cacophony,
    then march on **Iron Hearth**: defeat the Disfavored waves (Iron Walkers /
    Earthshakers / Crescent Runners / Oath Bound), then confront **Graven Ashe**
-   and **kill him** (loot Peacemaker). **Record this battle.**
+   and **kill him** (loot Peacemaker). **Record this battle via Steam overlay
+   (upload to Steam Cloud).**
 2. Return to **Cacophony** — the Voices of Nerat will offer a peaceful route
    (sacrifice a companion to swear fealty / seize control). **Refuse and attack
    him directly** — fight and kill **The Voices of Nerat**. **Record this
-   battle.** (Do not take the sacrifice/peaceful option — it skips the fight.)
+   battle via Steam overlay (upload to Steam Cloud).** (Do not take the
+   sacrifice/peaceful option — it skips the fight.)
 3. **Final Judgment** at **Tunon's Court** — the Archon trial (skipped if you
    already killed one), then your own trial. **Bleden Mark attacks you** here
    on non-Anarchy paths (or fight him earlier at Ashweald); kill him.
-   **Record this battle.**
+   **Record this battle via Steam overlay (upload to Steam Cloud).**
 4. **Tunon the Adjudicator** — at Tunon's Court you can **attack him right
    away** or after the trial. Do **not** accept his fealty / let him find you
    innocent (that skips the fight and misses the achievement). Fight and kill
-   **Tunon**. **Record this battle.**
+   **Tunon**. **Record this battle via Steam overlay (upload to Steam Cloud).**
 5. **The Armies in the North** — finish the ending sequence/slides and credits
    to clear the game.
 
@@ -120,7 +124,9 @@ Warnings:
 3. Keep the camera centered on the party/action so the fight is visible.
 4. Use `heal_party` support if needed (allowed bridge helper, does not set
    `CheatsEnabled`); prefer real tactics and consumables.
-5. Keep recording through the last kill and victory/quest-update scene.
+5. Keep the Steam overlay recording running through the last kill and
+   victory/quest-update scene, then upload to Steam Cloud. Record only the
+   final ending/credits locally.
 
 ## Bridge workflow notes
 
