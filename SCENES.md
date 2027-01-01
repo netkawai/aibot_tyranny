@@ -14,12 +14,15 @@ bridge (`gamebot/bot.ps1`, screenshots in `scenes/`).
   `rename_player`), Barik (`c_defender`, L21), Lantry (`c_historian`, L22),
   Verse (`c_mobiledmg`, L21). Full HP; upgraded with Exquisite Iron
   weapons/armor via bridge `give_item`.
-- **Active quests:** *The Silence of Secrets* (Enter the Burning Library /
-  find a way past the magic barrier); *A Trial of Archons* (evidence vs Nerat /
-  Ashe); *Stirring Visions* (optional; skip unless needed).
+- **Active quests:** *In Pursuit of Cairn* (Howling Rock — Attack the
+  Earthshakers / Disrupt the Earthshaker's Ritual); *The Silence of Secrets*
+  (log stale at barrier; archive retrieved/reported); *A Trial of Archons*
+  (evidence vs Nerat / Ashe); *Stirring Visions* (optional; skip unless needed).
 - **Completed:** Act 1 cleared; Act 2: The Dissonance of War (Cacophony),
   The Symphony of the Forge (Lethian's Crossing/Oldwalls), Snuffing Them Out
-  (Renata eliminated at Effigy).
+  (Renata eliminated at Effigy), Cairn's Final Song, Fangs and Fury
+  (`0504_FangsAndFury=10`). Latest save: **`Sizuka Howling Rock Assault`**
+  (Howling Rock, Chapter 2, Easy, verified zip/saveinfo).
 - **Principal check:** `cheatsEnabled=false`, `achievementsDisabled=false`
   (bridge `cheats`).
 
@@ -44,6 +47,9 @@ bridge (`gamebot/bot.ps1`, screenshots in `scenes/`).
 | 119–120 | `scenes/119-burning-library.png`, `120-library-ruins.png` | Burning Library Exterior camp (Censor, Chorus teams, Boltok) and Burning Library - Upper Ruins after entering via NE entrance. |
 | 121–122 | `scenes/121-sizuka-renamed.png`, `122-sizuka-sheet.png` | Burning Library Exterior after runtime rename; character sheet confirms player name **Sizuka** (L21). |
 | 123–125 | `scenes/123-effigy-arrived.png`, `124-effigy-combat.png`, `125-eldian.png` | Effigy arrival/combat vs Renata and Sages, and Eldian at Lethian's Crossing (Magebane Helm handover). |
+| 126–128 | `scenes/126-censor-end.png` … `128-censor-end.png` | Burning Library Censor handover/exit, archive reported to Nerat (Cairn's Final Song assigned). |
+| 129–135 | `scenes/129-basilon-loot.png` … `135-octave-attack-choice.png` | Gulfglow Basilon loot bag (Shard of Pure Azurelith) and loot panel; Howling Rock Octave "We attack now." choice; Earthshaker breach warning. |
+| 136–150 | `scenes/136-rockbridge.png` … `150-click-test2.png` | Howling Rock rock bridge: examine/raise interaction, `Cutscene_Rock_Bridge`, Earthshaker form-up cutscene, post-cutscene party state, and movement-lock diagnostics. |
 
 ## How captures work in Tyranny
 

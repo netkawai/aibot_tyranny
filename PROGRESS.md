@@ -1,6 +1,6 @@
 # Progress log (resume point)
 
-Last updated: 2027-01-01 (Act 2: Burning Library/archive retrieved; Cairn's Final Song complete; Fangs and Fury in progress)
+Last updated: 2027-01-01 (Act 2: Fangs and Fury complete; Howling Rock rock bridge raised / Earthshaker assault underway)
 
 > **Objective:** defeat the four Archons in a single playthrough — Bleden Mark,
 > Tunon the Adjudicator, Graven Ashe, The Voices of Nerat — record those four
@@ -16,24 +16,32 @@ Last updated: 2027-01-01 (Act 2: Burning Library/archive retrieved; Cairn's Fina
 This file is the single place to resume from if context is reset or a new
 session starts. Keep it updated at every major checkpoint.
 
-## Current status (2027-01-01 ~12:00)
+## Current status (2027-01-01 ~13:00)
 
 - **Live state verified:**
-  - **Gulfglow Runic Hall** (`AR_0506_SkyPillarBase`) / Stone Sea progression;
-    party alive, no combat.
-  - Party: **Sizuka L21**, **Barik** `c_defender` L21, **Lantry**
-    `c_historian` L22, **Verse** `c_mobiledmg` L21; full HP.
+  - **Howling Rock** (`AR_0507_OceanOfTowers`) at `-68.00,-35.51,-50.00`
+    (party at cliff/camp side after the Earthshaker form-up cutscene); no
+    active conversation, no combat, no active cutscene (`conv status`,
+    `state`, `cutscene_active`).
+  - Party: **Sizuka L21**, **Barik** `c_defender` L22, **Lantry**
+    `c_historian` L22, **Verse** `c_mobiledmg` L21; full HP (300/465/375/300).
   - `cheatsEnabled=false`, `achievementsDisabled=false` (bridge `cheats`).
-  - **Newest verified saves:** `Sizuka Fangs and Fury`,
-    `Sizuka Stone Down Task`, `Sizuka Stone Sea Task`,
-    `Sizuka Censor Gone`, `Sizuka Censor Left`, `Sizuka Archive Taken`,
-    `Sizuka Censor Met`, `Sizuka Silent Archive`, `Sizuka Barrier Broken`,
-    `Sizuka Gaptooth Dead`, `Sizuka Numbly Cleared`, `Sizuka Spell Fragments`,
-    `Sizuka Barrier Objective`, `Sizuka Library Lower Ruins`,
-    `Sizuka Silence Started`, `Sizuka Snuffing Done`, `Sizuka Renata Dead`,
-    `Sizuka Effigy Arrived`, `Sizuka Folant Interrogated`, `Sizuka Renamed`
-    (all new saves use player name **Sizuka**; verify save integrity with
-    zip/saveinfo before relying on a save).
+  - **Newest verified save:** `Sizuka Howling Rock Assault`
+    (`Sizuka 5b9eda802db343b1912fcf72c866e35a Sizuka Howling Rock Assault.savegame`,
+    zip/saveinfo verified: PlayerName **Sizuka**, Howling Rock, Chapter 2,
+    Easy, AchievementsEnabled True, GameComplete False).
+  - Earlier verified saves: `Sizuka Shard Looted`, `Sizuka Shard Task`,
+    `Sizuka Howling Rock Unlocked`, `Sizuka Earthshakers Dead`,
+    `Sizuka Fangs and Fury`, `Sizuka Stone Down Task`,
+    `Sizuka Stone Sea Task`, `Sizuka Censor Gone`, `Sizuka Censor Left`,
+    `Sizuka Archive Taken`, `Sizuka Censor Met`, `Sizuka Silent Archive`,
+    `Sizuka Barrier Broken`, `Sizuka Gaptooth Dead`, `Sizuka Numbly Cleared`,
+    `Sizuka Spell Fragments`, `Sizuka Barrier Objective`,
+    `Sizuka Library Lower Ruins`, `Sizuka Silence Started`,
+    `Sizuka Snuffing Done`, `Sizuka Renata Dead`, `Sizuka Effigy Arrived`,
+    `Sizuka Folant Interrogated`, `Sizuka Renamed` (all new saves use player
+    name **Sizuka**; verify save integrity with zip/saveinfo before relying
+    on a save).
 - **Name / repo cleanup:** main player renamed in-game to **Sizuka** via bridge
   `rename_player Sizuka` (`CharacterStats.OverrideName` +
   `PartyMemberAI.m_Record.m_playerName`), verified in character sheet
@@ -44,14 +52,22 @@ session starts. Keep it updated at every major checkpoint.
   Forge-Bound Iron, Earthshaker Reinforcements, Taking the Outer Valley,
   Assault on the Citadel, The Conqueror's Will, The Voice of Kyros,
   **The Dissonance of War**, **The Symphony of the Forge**, **Snuffing Them
-  Out**, **Cairn's Final Song** (spoke with Misery/Octave/Hundred-Blood;
-  `FQ_SC_CairnsSong_QuestFlow=6`).
+  Out**, **Cairn's Final Song** (`FQ_SC_CairnsSong_QuestFlow=6`),
+  **Fangs and Fury** (`0504_FangsAndFury=10`, `0506_Dispute_Resolution=1`).
 - **Active quests:**
-  - **Fangs and Fury** (side quest gating Stone Sea passage): *Travel to
-    Gulfglow* → *Speak with Red-Fang* → chose to eliminate Earthshakers;
-    Earthshakers/Basilon/constructs killed at Gulfglow (`0506_Dispute_Resolution=1`),
-    now back in Gulfglow Runic Hall reporting to Red-Fang, then return to
-    Hundred-Blood in Stone Down Gorge for passage to Howling Rock.
+  - **In Pursuit of Cairn** (main Chorus Stone Sea quest):
+    `0507_PursuitOfCairn=9`, `0507_FragmentOfCairn=1`,
+    `0507_Rock_Bridge=1`, `0507_Pursuit_SpokeWithOctave=1`,
+    `0507_SCPlayer_FoundCairn=1`; objectives **Attack the Earthshakers.** |
+    **Disrupt the Earthshaker's Ritual.** Rock bridge raised
+    (`Cutscene_Rock_Bridge` played), Earthshaker alarm conversation and
+    `Cutscene_EarthshakerGuards_FormUp_AtRockBridge_SETUP` completed;
+    Earthshakers are hostile (nearest at ~17 units). **Note:** clicks/move_to
+    were unresponsive after the form-up cutscene, so the game was saved and
+    quit per user request; on resume reload `Sizuka Howling Rock Assault`
+    (movement should work again after load). If the rock bridge is not
+    physically up on reload, reload `Sizuka Shard Looted` and redo the
+    Octave → rock bridge sequence.
   - **The Silence of Secrets** (Burning Library main Chorus quest): log
     still shows *Find a way past the magic barrier* because
     `0301_Barrier_Dispelled` was never set (rune puzzle solved via
@@ -81,19 +97,30 @@ session starts. Keep it updated at every major checkpoint.
 
 ## Key checkpoints / saves
 
-- `Symphony Complete` — **current resume point** (Oldwalls Antechamber, after
-  freeing Zdenya and completing The Symphony of the Forge; quest events 9/10/12
-  set via bridge `quest_event_name`).
-- `Zdenya Freed2` — after freeing Zdenya, before quest-event catch-up.
-- `Havoc Dead` — after killing Havoc/Wisp/Scourge (beacons had wrong order at
-  that point; reloaded and corrected).
-- `Raetommon Spared` — after sparing Raetommon and sending him to Chorus.
-- `Beacons All Set`, `Beacons Emir Rho Set`, `Beacons Two Set` — beacon puzzle
-  intermediate states (some stashed in temp).
-- Earlier: `Lethian Skypillar Entered`, `Oldwalls Entered`, `Lethian Forge
-  Exited`, `Forge Zdenya Talked`, `Lethian Harchiand Done`, `Lethian Crossing
-  Arrived`, `Cacophony Lethian Chosen`, `Cacophony Nerat Spoken` (stashed due
-  to load crash), `Cacophony Geared`, `Act 2 Tunon Done`, `Act 2 Started`,
+- `Sizuka Howling Rock Assault` — **current resume point** (Howling Rock,
+  `AR_0507_OceanOfTowers`, -68.00,-35.51,-50.00; after rock bridge raised and
+  Earthshaker form-up cutscene; In Pursuit of Cairn = Attack the Earthshakers
+  / Disrupt the Earthshaker's Ritual; no conversation/combat/cutscene).
+- `Sizuka Shard Looted` — Howling Rock, after retrieving Basilon's shard and
+  Octave ready to attack (`0507_PursuitOfCairn=6`,
+  `0507_FragmentOfCairn=1`).
+- `Sizuka Shard Task` — Howling Rock after scouting (Octave conversation,
+  `0507_PursuitOfCairn=6`).
+- `Sizuka Howling Rock Unlocked`, `Sizuka Earthshakers Dead`,
+  `Sizuka Fangs and Fury`, `Sizuka Stone Down Task`, `Sizuka Stone Sea Task`,
+  `Sizuka Censor Gone`, `Sizuka Censor Left`, `Sizuka Archive Taken`,
+  `Sizuka Censor Met`, `Sizuka Silent Archive`, `Sizuka Barrier Broken`,
+  `Sizuka Gaptooth Dead`, `Sizuka Numbly Cleared`, `Sizuka Spell Fragments`,
+  `Sizuka Barrier Objective`, `Sizuka Library Lower Ruins`,
+  `Sizuka Silence Started`, `Sizuka Snuffing Done`, `Sizuka Renata Dead`,
+  `Sizuka Effigy Arrived`, `Sizuka Folant Interrogated`, `Sizuka Renamed`.
+- Earlier Act 2: `Symphony Complete`, `Zdenya Freed2`, `Havoc Dead`,
+  `Raetommon Spared`, `Beacons All Set`, `Beacons Emir Rho Set`,
+  `Beacons Two Set` (some stashed in temp); `Lethian Skypillar Entered`,
+  `Oldwalls Entered`, `Lethian Forge Exited`, `Forge Zdenya Talked`,
+  `Lethian Harchiand Done`, `Lethian Crossing Arrived`,
+  `Cacophony Lethian Chosen`, `Cacophony Nerat Spoken` (stashed due to load
+  crash), `Cacophony Geared`, `Act 2 Tunon Done`, `Act 2 Started`,
   `Tunon Testimony Done`, `Tunon Court Arrived`, etc.
 - Backups: `C:\Users\kawai\Saved Games\Tyranny backup 2026-12-31-200604`.
   Broken saves/autosaves moved to `C:\Users\kawai\AppData\Local\Temp\opencode\
@@ -321,22 +348,117 @@ session starts. Keep it updated at every major checkpoint.
   cutscene; conversation ended. Need approach barrier area (AR_0305 ~7,-36)
   to activate runes / dispel barrier; clicks did not move party after
   `tp_party` (use `tp_party` to move directly or reload if input stuck).
+- **Burning Library finish (rune puzzle → Silent Archive → Nerat):**
+  - Solved the rune puzzle with `run_script` on
+    `06b_fx_spell_strength_start_lhand_01_interact`,
+    `11b_fx_spell_fire_start_lhand_02_interact`,
+    `05b_fx_spell_gravity_start_lhand_03_interact`,
+    `10b_fx_spell_stone_start_lhand_04_interact` (`OnUsed`) →
+    `03_Open_Force_Field=4`, `03_Force_Field_State=2`; barrier broken.
+  - Entered Silent Archive `AR_0306` via `use_transition
+    Transition_Scene_Trigger_D_Final_to_Top trigger`; triggered
+    `Trigger_Script_See_Archive` at (-12.11,-7.91,21.79) via `tp_party`
+    (`03_MainQuest_Progress=6`); spoke Censor; took archive with `use_field
+    Switch_Field_Interaction_Scroll 0` (`03_Player_Has_Archive=1`,
+    `03_Edict_Fire_Resolved=1`); trap cutscene → escaped to Exterior.
+  - Talked Censor After Escape (`0301_cv_Censor`, node 197) → handed archive
+    → "Now give it back." → node 200 "Actually, Nerat wants us to report..."
+    → `FQ_SC_Region_BurningLibrary=3`, Censor left; used `conv end` to trigger
+    scripts. Reported Nerat via `conv move 196` →
+    `06_cv_voicesofnerat_qst_02` → `FQ_SC_Region_BurningLibrary=4`,
+    `FQ_SC_01_Absorbing_Leaders=9`; Nerat assigned **Cairn's Final Song**;
+    `FQ_SC_Region_StoneSea=2`.
+  - **The Silence of Secrets** log remains stale at *Find a way past the magic
+    barrier* because `0301_Barrier_Dispelled=0`, but the archive was retrieved
+    and reported; treat as effectively done unless it blocks Act 3.
+- **Stone Sea / Fangs and Fury:**
+  - Halfgate `AR_0502`: spoke Misery (`CRE_SC_NPC_Kallista`,
+    `05_cv_New_Kallista`); saved `Sizuka Stone Down Task`.
+  - Stone Down `AR_0504`: spoke Octave (`05_cv_New_ScarletOctave`) and
+    Hundred-Blood (`05_cv_New_Hundredblood`); accepted "All right. I'll settle
+    the tribe's dispute." → `FQ_SC_CairnsSong_QuestFlow=6`, **Cairn's Final
+    Song** completed; **Fangs and Fury** started; saved `Sizuka Fangs and
+    Fury`.
+  - Gulfglow `AR_0505`/`AR_0506`: spoke Red-Fang (`05_cv_GO_RedFang`); chose
+    "I will settle your dispute with the Earthshakers." → "I will kill the
+    Elder Teeth stealers for you."; quest **Fangs and Fury: Eliminate the
+    Earthshakers at Gulfglow.**
+  - Killed Earthshakers (7), Stone Shields (2), Iron Walkers (2), Crescent
+    Runner (1), and **Basilon** (1) at Gulfglow with `kill_target` emergency
+    fallback after combat stalled (`heal_party` used; non-Archon fight;
+    documented) → `0506_Dispute_Resolution=1`; quest updated to **Speak with
+    Red-Fang**; saved `Sizuka Earthshakers Dead`.
+  - Reported Red-Fang in Gulfglow Runic Hall `AR_0506` (`conv respond 0` →
+    nodes 39/38; clicked END CONVERSATION at (683,719)) →
+    `0504_FangsAndFury=5`; returned Stone Down `AR_0504`, talked
+    Hundred-Blood (`05_cv_New_Hundredblood`) → nodes 13/15/19/21/25/27/28/29/
+    277/384/636 → `0504_FangsAndFury=10`, **Fangs and Fury completed**;
+    Howling Rock (`AR_0507_OceanOfTowers`) unlocked (`0507_OoT_Unlocked=1`).
+    Saved `Sizuka Howling Rock Unlocked`.
+- **Howling Rock (In Pursuit of Cairn):**
+  - `world_travel AR_0507_OceanOfTowers` → party at -57.93,-27.76,-96.83;
+    triggered `Trigger_Script_Advance_SCQuest_Failsafe` via `tp_party
+    -69.56 -84.57 -29.29` → `0507_PursuitOfCairn=3`,
+    `0507_SCPlayer_FoundCairn=1`; quest → **Speak with Octave.**
+  - Talked Octave (`05_cv_New_ScarletOctave`; intro nodes 38-42, 57, 207,
+    211, 210, 178, 181, 188, 201, 200; clicked END CONVERSATION) →
+    `0507_Pursuit_SpokeWithOctave=1`; quest → **Scout the Earthshaker
+    compound.**
+  - Used `use_field Switch_Field_Interaction_Scout 0` ("Listen_[0]") at
+    (-55.33,-34.98,-6.67) → overheard Earthshakers (`05_cv_oot_dis_overheard_
+    conversation` nodes 1-18) → triggered quest addendum 0 (shard of pure
+    Azurelith / Basilon's staff).
+  - Talked Octave again (nodes 43, 44, 45, 46, 47, 49, 50, 52, 151) →
+    `0507_PursuitOfCairn=6`; quest → **Retrieve the shard of Azurelith.**
+    Saved `Sizuka Shard Task`.
+  - Returned to Gulfglow `AR_0505`; Basilon's loot bag (`GO_Loot_Bag_01` /
+    `Quest_Fragment_of_Cairn(Clone)` at 27.70,4.26,18.48) was looted via UI
+    click + **Take All** → `0507_FragmentOfCairn=1`; quest → **Speak with
+    Octave to ready the attack.** Saved `Sizuka Shard Looted`.
+  - Returned Howling Rock, talked Octave (node 29 → 30 → 31) → chose **"We
+    attack now."** → node 37 → clicked END CONVERSATION →
+    `0507_PursuitOfCairn=9`; objectives **Attack the Earthshakers.** |
+    **Disrupt the Earthshaker's Ritual.**
+  - At `Switch_Field_Interaction_RockBridge` (-65.30,-35.70,-47.43):
+    `use_field ... 1` ("Examine_[1]") → `0507_Rock_Bridge=1`, which unlocked
+    action 0; `use_field ... 0` ("Raise Rock Bridge_[0]") started
+    `Cutscene_Rock_Bridge` (waited ~10 s for it to finish). Earthshaker
+    greeting conversation node 50 ("We've been breached!") → clicked END
+    CONVERSATION → `Cutscene_EarthshakerGuards_FormUp_AtRockBridge_SETUP`
+    (waited ~12 s to finish). Result: Earthshakers hostile, party at
+    -68.00,-35.51,-50.00, full HP, no conversation/combat/cutscene.
+  - **Mishap:** earlier `end_cutscene` (no filter) ended 36 cutscene objects
+    and fired unrelated/endgame end scripts (`0507_Cairn_Fate=2`, Edict of
+    Stone ended, Radix conversation) — reloaded `Sizuka Shard Looted` and
+    redid the sequence. Never call `end_cutscene`/`end_active_cutscenes`
+    blindly; use `cutscene_active` to inspect and let cutscenes finish.
+  - **Movement lock note:** after the form-up cutscene, clicks/`move_to` did
+    not move the party even though `conv status`, `cutscene_active`, and
+    `inCombat` were all clear; game time/animations still ran. Saved
+    `Sizuka Howling Rock Assault` and quit per user request; reload that save
+    on resume and verify movement/bridge state.
 
 ## Immediate next actions
 
-1. **Resume in Burning Library (`Sizuka Barrier Objective` or newest Sizuka
-   save).** Objective: **Find a way past the magic barrier.**
-   - Finish companion spell-collection conversations (click END CONVERSATION
-     if node loops with 0 responses).
-   - Use remaining passcode switches: `Switch_Field_Interaction_Passcode_Lower`
-     (AR_0304, -23.09,43.44), `Switch_Field_Interaction_Passcode_Platform`
-     (AR_0305, -53.31,-7.46), `Switch_Field_Interaction_Passcode_Lower`
-     (AR_0305, 49.45,8.37). Each gives a fragment and advances
-     `03_Spell_Collection_Progression` (currently 1).
-   - Dispel the barrier (`0301_Barrier_Dispelled=1` / `03_Force_Field_State`
-     / `03_Open_Force_Field`; inspect AR_0305 barrier objects/cutscene if
-     needed), reach the Silent Archive (AR_0306), retrieve it, then report to
-     Nerat. **Skip optional side quests** (e.g. Stirring Visions) unless
+1. **Resume in Howling Rock (`Sizuka Howling Rock Assault`, newest Sizuka
+   save).** Quest **In Pursuit of Cairn**: *Attack the Earthshakers.* |
+   *Disrupt the Earthshaker's Ritual.*
+   - Verify movement works after load; check `cutscene_active`/`conv status`/
+     `state`. If the rock bridge is not physically raised or the state is
+     stuck, reload `Sizuka Shard Looted` and redo: Howling Rock → talk Octave
+     ("We attack now.") → `use_field Switch_Field_Interaction_RockBridge 1`
+     (Examine) → `use_field ... 0` (Raise Rock Bridge) → let
+     `Cutscene_Rock_Bridge` finish → END CONVERSATION on Earthshaker node 50 →
+     let `Cutscene_EarthshakerGuards_FormUp_AtRockBridge_SETUP` finish.
+   - Cross the rock bridge / assault the Earthshaker compound; kill
+     Earthshakers (nearest at ~17 units: Stone Shield 270 HP, Earthshaker
+     243 HP, Iron Walker 252 HP x2; more deeper in), disrupt the ritual
+     (crystal alters / staves; watch `0507_CrystalAlterActivated_01/02/03_
+     PlayerAttacking` and `0507_Earthshakers=6`), then destroy **Cairn**
+     (`0507_PursuitOfCairn=12`, `0507_Cairn_Fate=2`; Cairn is NOT one of the
+     four required Archon achievement fights).
+   - Report to Nerat / finish **In Pursuit of Cairn**, then continue Act 2 →
+     Act 3. **Skip optional side quests** (e.g. Stirring Visions) unless
      needed for the main objective.
    - **Evidence for A Trial of Archons:** Hand-Over-Quill/Fifth Eye testimony
      already obtained (vs Nerat); gather more vs Nerat/Ashe as needed. Then
@@ -380,8 +502,30 @@ session starts. Keep it updated at every major checkpoint.
 - **Clicks vs UI:** left-click on world floor works after `focus_camera`;
   avoid UI regions (top bar x 440-920 y<65, left portraits x<60, bottom
   character panel, bottom-right minimap x>950 y>575). If clicks stop moving
-  the party, check `input_state`; if game paused, press Space/Escape or
-  `set_input resume`; if a remote `talk` was used, reload the save.
+  the party, check `conv status`, `cutscene_active`, `inCombat`, and whether
+  the game is paused (`GAME PAUSED` overlay; Space toggles pause). If all are
+  clear but `move_to`/clicks still do nothing (observed after the Howling Rock
+  Earthshaker form-up cutscene), save a new checkpoint and reload it; do NOT
+  call `end_cutscene`/`end_active_cutscenes` blindly.
+- **Cutscenes:** `cutscene_active` lists active `Game.Cutscene` names. Let
+  cutscenes finish naturally (wait ~10-15 s); avoid clicks/keys during them.
+  `end_cutscene` with no filter ended 36 cutscene objects and fired unrelated
+  endgame scripts (`0507_Cairn_Fate=2`, Edict of Stone ended, Radix
+  conversation) — had to reload. Use `end_cutscene <name>` only if a specific
+  cutscene is confirmed stuck.
+- **Howling Rock rock bridge:** `use_field Switch_Field_Interaction_RockBridge
+  1` ("Examine") sets `0507_Rock_Bridge=1` and unlocks action 0; then
+  `use_field ... 0` ("Raise Rock Bridge") starts `Cutscene_Rock_Bridge`. After
+  it ends, Earthshaker greeting conversation node 50 appears; click END
+  CONVERSATION at (683,719) → `Cutscene_EarthshakerGuards_FormUp_AtRockBridge_SETUP`
+  (wait ~12 s). Use `field RockBridge` to inspect action show/prereqs before
+  using.
+- **Dropped loot:** Basilon's loot bag at Gulfglow (`GO_Loot_Bag_01` /
+  `Quest_Fragment_of_Cairn(Clone)` at 27.70,4.26,18.48) must be clicked in the
+  world UI; the loot panel has **Take All** at ~(368,578). `tp_party` to a
+  nearby point (e.g. 23.5,18.48) to make the bag visible and unobstructed;
+  clicking it opens the "Basilon" loot panel. Taking all sets
+  `0507_FragmentOfCairn=1` via the item's `OnItemCollected` script.
 - **Conversations:** `conv status` / `conv respond <i>` / `conv continue`;
   end nodes with 0 responses need a real click on **END CONVERSATION /
   CONTINUE** at ~(683,719) after `Focus-GBWindow` (or `conv end` to force-end).
@@ -393,9 +537,10 @@ session starts. Keep it updated at every major checkpoint.
   can be `valid=false` while a conversation/cutscene is running.
 - **Field interactions:** `field` lists active fields/actions; `field_scripts
   <filter>` prints ScriptEvent calls; `use_field <filter> <actionIndex>` forces
-  prereqs and fires OnFieldInteractionUsed (needed for beacons and
-  FI_Free_Zdenya). Field action `show/prereqs` may be false when out of range or
-  missing required items.
+  prereqs and fires OnFieldInteractionUsed (needed for beacons, FI_Free_Zdenya,
+  scout, and rock bridge). Field action `show/prereqs` may be false when out of
+  range or missing required items; check `field` output after each action.
+  `use_field` deactivates some field objects (e.g. rock bridge) after use.
 - **Quest events:** `object_scripts` can dump timer/trigger ScriptEvent
   conditionals (reveals puzzle solutions); `quest_event_name <quest substring>
   <eventId> 1` sets QuestManager event bits (use to recover skipped triggers,
@@ -405,7 +550,9 @@ session starts. Keep it updated at every major checkpoint.
   like torchkeys may not appear there) or field prereqs.
 - **Combat:** `select_all` + `heal_party` when party <65% HP; upgraded gear
   makes fights much faster. `kill_target <filter>` direct damage fallback
-  (used only on Citadel courtyard sages/hostiles earlier; not for Archons).
+  (used on Citadel courtyard sages/hostiles earlier, Burning Library Numbly
+  ambush Sages/Beastmen, and Gulfglow Earthshakers/constructs/Basilon during
+  Fangs and Fury; **never for the four Archon fights**). Document any use.
 - **BepInEx:** `[Preloader.Entrypoint] Type = MonoBehaviour` required; close
   game before `build.ps1`; Mono 2.0 profile (avoid .NET 4 operators).
 - **Video:** Archon fights must be recorded via **Steam overlay** and uploaded
