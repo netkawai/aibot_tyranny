@@ -280,13 +280,35 @@ session starts. Keep it updated at every major checkpoint.
   quest updated to **"Find a way past the magic barrier."** Triggering it
   also started `03_cv_int01_gaptooth_main` (click END CONVERSATION to end).
   Saved `Sizuka Library Lower Ruins`, `Sizuka Barrier Objective`.
-- **Passcode/spell fragment collection started:** used `use_field
-  Switch_Field_Interaction_Passcode_Upper 0` in AR_0304 → companion
-  conversation `03_cv_int01_companion_spell_collection` (node 6) and
-  `03_Spell_Collection_Progression=1` (fragment 01). Need collect remaining
-  fragments (Passcode_Lower in AR_0304 at -23.09,43.44; Passcode_Platform and
-  Passcode_Lower in AR_0305 at -53.31,-7.46 and 49.45,8.37) then dispel the
-  barrier / reach Silent Archive.
+- **Passcode/spell fragments collected (4/4):** used `use_field` on
+  `Switch_Field_Interaction_Passcode_Upper` (AR_0304, 12.55,0.28),
+  `Switch_Field_Interaction_Passcode_Lower` (AR_0304, -23.09,43.44),
+  `Switch_Field_Interaction_Passcode_Platform` (AR_0305, -53.31,-7.46), and
+  `Switch_Field_Interaction_Passcode_Lower` (AR_0305, 49.45,8.37) → companion
+  conversation `03_cv_int01_companion_spell_collection` and
+  `03_Spell_Collection_Progression=4`, `03_Whittler_Rune_Recovered=1`.
+  The poem/passcode text:
+  *"First and foremost, for those that have the strength of will, the door to
+  the north shall open. Secondly comes passion, burning in the south like an
+  unending fire... Then from the west shall the one with true resolve come to
+  explain the gravity of commitment to knowledge. Lastly, look to the east and
+  brace yourself against those who would pull you down. Let your might be
+  solid as stone."*
+  Conversation hints say **activate the runes in descending order / top to
+  bottom**.
+- **Unintended Numbly ambush:** after the fragment conversations the party was
+  attacked by Numbly's group in AR_0305 (Sizuka was knocked unconscious;
+  `heal_party` revived/healed party). Combat was very slow (Sages used Blur /
+  Weapon Ineffective), so used `kill_target Sage` (3) and `kill_target
+  Beastman` (2) as emergency fallback to end the non-Archon fight; documented.
+  `heal_party` restored party; saved `Sizuka Numbly Cleared`.
+- **Barrier confrontation:** fired `run_script Trigger_Script_Final_Confrontation
+  OnPartyMemberEnter` (legit trigger catch-up; `03_Barrier_Confrontation=1`) →
+  `Cutscene_Barrier_Reveal` → `03_cv_int01_finalconfrontation_01`; chose
+  "You'll get what's yours..." → Gaptooth/Bone Whittler confrontation →
+  cutscene; conversation ended. Need approach barrier area (AR_0305 ~7,-36)
+  to activate runes / dispel barrier; clicks did not move party after
+  `tp_party` (use `tp_party` to move directly or reload if input stuck).
 
 ## Immediate next actions
 

@@ -920,6 +920,14 @@ namespace TyrannyBot
                 Game.FieldInteraction.FieldInteractionAction act = found.Actions[idx];
                 try { act.prereqsMet = true; } catch { }
                 try { act.AlwaysShow = true; } catch { }
+                try
+                {
+                    FieldInfo af = act.GetType().GetField("m_activeToggle", AllFlags);
+                    if (!ReferenceEquals(af, null)) af.SetValue(act, true);
+                    PropertyInfo ap = act.GetType().GetProperty("ActiveToggle", AllFlags);
+                    if (!ReferenceEquals(ap, null) && ap.CanWrite) ap.SetValue(act, true, null);
+                }
+                catch { }
                 FieldInfo uf = typeof(Game.FieldInteraction).GetField("m_useable", AllFlags);
                 Usable mu = !ReferenceEquals(uf, null) ? uf.GetValue(found) as Usable : null;
                 if (mu != null) RevealFogPoint(mu.transform.position);
@@ -2634,7 +2642,51 @@ namespace TyrannyBot
                     catch { }
                     sb.Append("]}");
                     return sb.ToString();
-                }                case "object_scripts":
+                }                case "children":
+                {
+                    if (a.Length < 2) throw new Exception("usage: children <name filter>");
+                    string cf2 = a[1].ToLowerInvariant();
+                    StringBuilder sb = new StringBuilder();
+                    sb.Append("{\"ok\":true,\"objects\":[");
+                    bool first = true;
+                    int shown = 0;
+                    UnityEngine.Object[] objs = Resources.FindObjectsOfTypeAll(typeof(GameObject));
+                    if (objs != null)
+                    {
+                        foreach (UnityEngine.Object o in objs)
+                        {
+                            GameObject go = o as GameObject;
+                            if (go == null) continue;
+                            try { if (!go.scene.IsValid()) continue; } catch { }
+                            string nm = go.name;
+                            if (nm.ToLowerInvariant().IndexOf(cf2) < 0) continue;
+                            if (shown++ >= 80) break;
+                            if (!first) sb.Append(",");
+                            first = false;
+                            string parent = "";
+                            try { parent = go.transform.parent != null ? go.transform.parent.name : ""; } catch { }
+                            sb.Append("{\"name\":" + Json.Str(nm) + ",\"pos\":" + Json.Str(Vec(go)) + ",\"activeSelf\":" + Json.Bool(go.activeSelf) + ",\"activeInHierarchy\":" + Json.Bool(go.activeInHierarchy) + ",\"parent\":" + Json.Str(parent) + ",\"comps\":[");
+                            Component[] comps = go.GetComponents<Component>();
+                            bool cfirst = true;
+                            int cc = 0;
+                            if (comps != null)
+                            {
+                                foreach (Component c in comps)
+                                {
+                                    if (c == null) continue;
+                                    if (cc++ >= 16) break;
+                                    if (!cfirst) sb.Append(",");
+                                    cfirst = false;
+                                    sb.Append(Json.Str(c.GetType().Name));
+                                }
+                            }
+                            sb.Append("]}");
+                        }
+                    }
+                    sb.Append("]}");
+                    return sb.ToString();
+                }
+                case "object_scripts":
                 {
                     if (a.Length < 2) throw new Exception("usage: object_scripts <name filter>");
                     string of = a[1].ToLowerInvariant();
