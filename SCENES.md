@@ -5,17 +5,21 @@ bridge (`gamebot/bot.ps1`, screenshots in `scenes/`).
 
 ## State of play
 
-- **Save loaded:** newest good save `Sizuka fcfd17dacefd417284933db3e24495a4
-  Act2 Tunon Revisit.savegame` (2027-01-01 ~07:26), **Tunon's Court**
-  (`AR_0601_TunonThroneRoom`), Easy difficulty.
-- **Party:** Sizuka (Fatebinder, L21), Barik (`c_defender`, L21), Lantry
-  (`c_historian`, L22), Verse (`c_mobiledmg`, L21). Full HP; upgraded with
-  Exquisite Iron weapons/armor via bridge `give_item`.
-- **Active quests:** *Stirring Visions* (Investigate the Spires / ascend
-  Sunset Spire); *A Trial of Archons* (evidence vs Nerat / Ashe); *Snuffing
-  Them Out* (Speak with Foul Murmur, Burning Library).
+- **Save loaded:** verified saves `Sizuka Library Lower Ruins`,
+  `Sizuka Silence Started`, `Sizuka Snuffing Done`, `Sizuka Renata Dead`,
+  `Sizuka Effigy Arrived`, `Sizuka Folant Interrogated`, `Sizuka Renamed`
+  (2027-01-01), **Burning Library** ruins (`AR_0304` / `AR_0305`), Easy
+  difficulty.
+- **Party:** Sizuka (Fatebinder, L21; renamed in-game to **Sizuka** via bridge
+  `rename_player`), Barik (`c_defender`, L21), Lantry (`c_historian`, L22),
+  Verse (`c_mobiledmg`, L21). Full HP; upgraded with Exquisite Iron
+  weapons/armor via bridge `give_item`.
+- **Active quests:** *The Silence of Secrets* (Enter the Burning Library /
+  find a way past the magic barrier); *A Trial of Archons* (evidence vs Nerat /
+  Ashe); *Stirring Visions* (optional; skip unless needed).
 - **Completed:** Act 1 cleared; Act 2: The Dissonance of War (Cacophony),
-  The Symphony of the Forge (Lethian's Crossing/Oldwalls).
+  The Symphony of the Forge (Lethian's Crossing/Oldwalls), Snuffing Them Out
+  (Renata eliminated at Effigy).
 - **Principal check:** `cheatsEnabled=false`, `achievementsDisabled=false`
   (bridge `cheats`).
 
@@ -38,6 +42,8 @@ bridge (`gamebot/bot.ps1`, screenshots in `scenes/`).
 | 93–99 | `scenes/93-lethian-third-tier.png` … `99-skypillar.png` | Third-tier Magebane Helm placement, Oldwalls door, Oldwalls Antechamber, Lethian's Crossing Runic Hall/Spire. |
 | 100–118 | `scenes/100-antechamber.png` … `118-interact.png` | Antechamber exploration, Raetommon conversation/fight, beacon puzzle setup, Havoc fight, freeing Zdenya, post-quest state. |
 | 119–120 | `scenes/119-burning-library.png`, `120-library-ruins.png` | Burning Library Exterior camp (Censor, Chorus teams, Boltok) and Burning Library - Upper Ruins after entering via NE entrance. |
+| 121–122 | `scenes/121-sizuka-renamed.png`, `122-sizuka-sheet.png` | Burning Library Exterior after runtime rename; character sheet confirms player name **Sizuka** (L21). |
+| 123–125 | `scenes/123-effigy-arrived.png`, `124-effigy-combat.png`, `125-eldian.png` | Effigy arrival/combat vs Renata and Sages, and Eldian at Lethian's Crossing (Magebane Helm handover). |
 
 ## How captures work in Tyranny
 

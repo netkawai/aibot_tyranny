@@ -133,7 +133,7 @@ namespace TyrannyBot
 
         private static FieldInfo FindField(Type t, string name)
         {
-            while (t != null)
+            while (!ReferenceEquals(t, null))
             {
                 FieldInfo f = t.GetField(name, AllFlags | BindingFlags.DeclaredOnly);
                 if (!ReferenceEquals(f, null)) return f;
@@ -144,7 +144,7 @@ namespace TyrannyBot
 
         private static PropertyInfo FindProperty(Type t, string name)
         {
-            while (t != null)
+            while (!ReferenceEquals(t, null))
             {
                 PropertyInfo p = t.GetProperty(name, AllFlags | BindingFlags.DeclaredOnly);
                 if (!ReferenceEquals(p, null)) return p;
@@ -2704,16 +2704,23 @@ namespace TyrannyBot
                                             firstCall = false;
                                             string fn = "";
                                             string par = "";
-                                            try { PropertyInfo fnp = sc.GetType().GetProperty("FullName", AllFlags); if (!ReferenceEquals(fnp, null)) fn = SafeStr(Convert.ToString(fnp.GetValue(sc, null), CultureInfo.InvariantCulture)); } catch { }
                                             try
                                             {
-                                                PropertyInfo pp = sc.GetType().GetProperty("Parameters", AllFlags);
-                                                System.Collections.IEnumerable pars = !ReferenceEquals(pp, null) ? pp.GetValue(sc, null) as System.Collections.IEnumerable : null;
-                                                if (pars != null)
+                                                object dataObj = sc;
+                                                PropertyInfo dp = sc.GetType().GetProperty("Data", AllFlags);
+                                                if (!ReferenceEquals(dp, null)) dataObj = dp.GetValue(sc, null);
+                                                if (!ReferenceEquals(dataObj, null))
                                                 {
-                                                    List<string> pl = new List<string>();
-                                                    foreach (object pv in pars) pl.Add(pv != null ? Convert.ToString(pv, CultureInfo.InvariantCulture) : "");
-                                                    par = string.Join(" | ", pl.ToArray());
+                                                    PropertyInfo fnp = dataObj.GetType().GetProperty("FullName", AllFlags);
+                                                    if (!ReferenceEquals(fnp, null)) fn = SafeStr(Convert.ToString(fnp.GetValue(dataObj, null), CultureInfo.InvariantCulture));
+                                                    PropertyInfo pp = dataObj.GetType().GetProperty("Parameters", AllFlags);
+                                                    System.Collections.IEnumerable pars = !ReferenceEquals(pp, null) ? pp.GetValue(dataObj, null) as System.Collections.IEnumerable : null;
+                                                    if (pars != null)
+                                                    {
+                                                        List<string> pl = new List<string>();
+                                                        foreach (object pv in pars) pl.Add(pv != null ? Convert.ToString(pv, CultureInfo.InvariantCulture) : "");
+                                                        par = string.Join(" | ", pl.ToArray());
+                                                    }
                                                 }
                                             }
                                             catch { }

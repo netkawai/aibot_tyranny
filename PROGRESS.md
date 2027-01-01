@@ -1,6 +1,6 @@
 # Progress log (resume point)
 
-Last updated: 2027-01-01 (Act 2: Symphony complete; Censor/Burning Library unlocked; Tunon revisited)
+Last updated: 2027-01-01 (Act 2: Snuffing Them Out complete; The Silence of Secrets started; Burning Library)
 
 > **Objective:** defeat the four Archons in a single playthrough — Bleden Mark,
 > Tunon the Adjudicator, Graven Ashe, The Voices of Nerat — record those four
@@ -15,34 +15,44 @@ Last updated: 2027-01-01 (Act 2: Symphony complete; Censor/Burning Library unloc
 This file is the single place to resume from if context is reset or a new
 session starts. Keep it updated at every major checkpoint.
 
-## Current status (2027-01-01 ~07:30)
+## Current status (2027-01-01 ~10:00)
 
 - **Live state verified:**
-  - Scene `AR_0301_BurningLibrary_Exterior` (**Burning Library Entrance**),
-    player at **(46.22, -7.51, 4.43)**, not in combat.
+  - Burning Library ruins (`AR_0304_BurningLibrary_Ruins01` Upper Ruins /
+    `AR_0305_BurningLibrary_Ruins02` Lower Ruins), party alive, no combat.
   - Party: **Sizuka L21**, **Barik** `c_defender` L21, **Lantry**
     `c_historian` L22, **Verse** `c_mobiledmg` L21; full HP.
   - `cheatsEnabled=false`, `achievementsDisabled=false` (bridge `cheats`).
-  - **Newest good save:** `Sizuka 500e9266ae364abf8e329de625504212 Burning
-    Library Foul Murmur.savegame` (also `Act2 Tunon Revisit`, `Library Lower
-    Ruins`, `Burning Library Upper Ruins`, `Burning Library Arrived`, `Censor
-    Agreed`, `Symphony Complete`, `Zdenya Freed2`, `Havoc Dead`, `Raetommon
-    Spared`, etc.; stashed broken saves/autosaves in temp).
+  - **Newest verified saves:** `Sizuka Library Lower Ruins`,
+    `Sizuka Silence Started`, `Sizuka Snuffing Done`, `Sizuka Renata Dead`,
+    `Sizuka Effigy Arrived`, `Sizuka Folant Interrogated`, `Sizuka Renamed`
+    (all new saves use player name **Sizuka**; verify save integrity with
+    zip/saveinfo before relying on a save).
+- **Name / repo cleanup:** main player renamed in-game to **Sizuka** via bridge
+  `rename_player Sizuka` (`CharacterStats.OverrideName` +
+  `PartyMemberAI.m_Record.m_playerName`), verified in character sheet
+  screenshot (`scenes/122-sizuka-sheet.png`), bridge state, and save XML. Old
+  git history was wiped to a single root commit and force-pushed; no old player
+  name remains in repo files or commits. Markdown docs use **Sizuka**.
 - **Completed quests:** Welcome to Ruin, The Battle of Echocall Crossing,
   Forge-Bound Iron, Earthshaker Reinforcements, Taking the Outer Valley,
   Assault on the Citadel, The Conqueror's Will, The Voice of Kyros,
-  **The Dissonance of War**, **The Symphony of the Forge**.
+  **The Dissonance of War**, **The Symphony of the Forge**, **Snuffing Them
+  Out** (Renata and her Sages eliminated at Effigy).
 - **Active quests:**
-  - **Stirring Visions**: *Investigate the Spires* | *Find a way to ascend to
-    the top of the Sunset Spire.* (Lethian's Crossing Runic Hall / AR_0210
-    rune-switch puzzle optional; not required for Archons.)
+  - **The Silence of Secrets** (Burning Library main Chorus quest):
+    *Enter the Burning Library* → *Find a way past the magic barrier* →
+    find parchment pieces → Silent Archive → report to Nerat.
+    - **Quest trigger found:** `Trigger_Script_Seeing_Force_Field` at
+      **(32.19, 3.03, -21.77)** in `AR_0304` Upper Ruins fires
+      `OnPartyMemberEnter` → `SetGlobalValue("03_MainQuest_Progress", 3)`.
+      Entering ruins only via `use_transition` bypassed this trigger; walk
+      into it or fire `run_script Trigger_Script_Seeing_Force_Field
+      OnPartyMemberEnter` (legitimate trigger catch-up).
   - **A Trial of Archons**: *Evidence against the Voices of Nerat.* |
     *Evidence against Graven Ashe.*
-  - **Snuffing Them Out** (Burning Library side quest): *Speak with Foul
-    Murmur.* (Foul Murmur at 11.00,-4.77,-25.68 in Burning Library Exterior.)
-  - **The Silence of Secrets** (Burning Library main Chorus quest) is not yet
-    active; likely starts after further progress/entering library proper or
-    after Snuffing Them Out.
+  - **Stirring Visions** (optional; skip unless needed): *Investigate the
+    Spires* | *Find a way to ascend to the top of the Sunset Spire.*
 - **Party gear upgraded** via bridge `give_item` (game prefab assets loaded and
   equipped through `Game.Equipment.Equip`; cheats stayed false):
   - Sizuka: Imperial Iron Falcata + Iron Dagger (Exquisite), Assassin's Raiment,
@@ -227,30 +237,76 @@ session starts. Keep it updated at every major checkpoint.
   nearby object/interaction or talk to Foul Murmur again in camp).
   Saved `Burning Library Foul Murmur`.
 
+## What was done after Foul Murmur (2027-01-01 ~08:00-10:00)
+
+- **Player rename to Sizuka:** added bridge command `rename_player <name>`
+  (`CharacterStats.OverrideName` + `PartyMemberAI.m_Record.m_playerName`);
+  verified via character sheet (`scenes/122-sizuka-sheet.png`), bridge state
+  and save XML. All new saves use `Sizuka`; old git history wiped to single
+  root commit and force-pushed (no old name in repo/commits).
+- **Snuffing Them Out completed:**
+  - Interrogated captured Sage **Folant** (`0301_cv_Folant`) at ~12,-28 in
+    Burning Library Exterior. Ask a question first (e.g. "What do the Sages
+    want...") to unlock the hit option; hit once → Lantry interjects; let
+    Lantry persuade him (node 54 → 67 → 72 → 73) → unlocks Effigy and sets
+    `0301_KillRenata_Quest_Started=1`.
+  - `world_travel AR_0302_Effigy`; walked toward Renata at (21,8); combat
+    auto-resolved with party (Renata, Acalia, Sages, Beastwoman killed; party
+    survived, no wipe). Quest updated to "Speak with Foul Murmur."
+  - Returned to Exterior, reported to Foul Murmur → **Snuffing Them Out
+    completed**. Saved `Sizuka Renata Dead`, `Sizuka Snuffing Done`.
+- **Lethian's Crossing handover:** `world_travel AR_0201_Lethians_Crossing`;
+  `tp_party -9 -30 9.22` near **Eldian**; `talk 02_cv_Eldian 265` (start node
+  265 worked when normal `talk` returned no conversation) → chose "I recovered
+  the Magebane Helm from Raetommon." → "Of course, here you go." → gave helm
+  to Eldian, `FQ_SC_Region_LethiansCrossing=3`, `0201_Magebane_Helmet=2`.
+- **Reported to Nerat → chose Burning Library:** `world_travel
+  AR_0603_ScarletChorusFort`; talked Seven-Toes then Nerat (click END
+  CONVERSATION at 683,719 on node 222 click-to-continue); hub option "I'd
+  like to report on recent events." appeared (node 68) → `06_cv_VoicesOfNerat_
+  qst_01a`: Nerat acknowledges Lethian's Crossing, offers Blade Grave or
+  Burning Library; chose "I will go to the Burning Library next." (node 105)
+  → node 227 scripts: `FQ_SC_Region_BurningLibrary=2`,
+  `StartQuest(fq_sc_qst_01_burninglibrary)`, `FQ_SC_01_Absorbing_Leaders=6`.
+  **The Silence of Secrets** started (objective "Enter the Burning Library").
+  Saved `Sizuka Silence Started`.
+- **Burning Library quest trigger:** entered AR_0304/AR_0305 via
+  `use_transition` but quest stayed on "Enter the Burning Library" because the
+  actual quest trigger is `Trigger_Script_Seeing_Force_Field` at
+  **(32.19, 3.03, -21.77)** in AR_0304 Upper Ruins (`OnPartyMemberEnter` →
+  `SetGlobalValue("03_MainQuest_Progress", 3)`). Clicks were unresponsive
+  after `tp_party`, so fired `run_script Trigger_Script_Seeing_Force_Field
+  OnPartyMemberEnter` (legit trigger catch-up) → `03_MainQuest_Progress=3`,
+  quest updated to **"Find a way past the magic barrier."** Triggering it
+  also started `03_cv_int01_gaptooth_main` (click END CONVERSATION to end).
+  Saved `Sizuka Library Lower Ruins`, `Sizuka Barrier Objective`.
+- **Passcode/spell fragment collection started:** used `use_field
+  Switch_Field_Interaction_Passcode_Upper 0` in AR_0304 → companion
+  conversation `03_cv_int01_companion_spell_collection` (node 6) and
+  `03_Spell_Collection_Progression=1` (fragment 01). Need collect remaining
+  fragments (Passcode_Lower in AR_0304 at -23.09,43.44; Passcode_Platform and
+  Passcode_Lower in AR_0305 at -53.31,-7.46 and 49.45,8.37) then dispel the
+  barrier / reach Silent Archive.
+
 ## Immediate next actions
 
-1. **Resume at `Act2 Tunon Revisit`** (Tunon's Court) or travel to Burning
-   Library Exterior (`world_travel AR_0301_BurningLibrary_Exterior`).
-   - **Snuffing Them Out:** Foul Murmur (now back in camp; originally near
-     11,-4.77,-25.68) explained the target is **Renata**, leader of escaped
-     Sages, and gave a captured Sage to interrogate. Find/interact with the
-     captured Sage (check `npcs`/`near`/`use` or nearby ScriptedInteraction),
-     ask the right questions (he is near death), then find and kill Renata
-     (likely in the Library ruins).
-   - **Burning Library:** explore Upper Ruins (AR_0304) and Lower Ruins
-     (AR_0305) / the library proper; find the passcode parchment pieces and
-     the Silent Archive. Look for the trigger that starts **The Silence of
-     Secrets** (may require entering the library proper / passcode area or
-     returning to Censor after Snuffing Them Out).
+1. **Resume in Burning Library (`Sizuka Barrier Objective` or newest Sizuka
+   save).** Objective: **Find a way past the magic barrier.**
+   - Finish companion spell-collection conversations (click END CONVERSATION
+     if node loops with 0 responses).
+   - Use remaining passcode switches: `Switch_Field_Interaction_Passcode_Lower`
+     (AR_0304, -23.09,43.44), `Switch_Field_Interaction_Passcode_Platform`
+     (AR_0305, -53.31,-7.46), `Switch_Field_Interaction_Passcode_Lower`
+     (AR_0305, 49.45,8.37). Each gives a fragment and advances
+     `03_Spell_Collection_Progression` (currently 1).
+   - Dispel the barrier (`0301_Barrier_Dispelled=1` / `03_Force_Field_State`
+     / `03_Open_Force_Field`; inspect AR_0305 barrier objects/cutscene if
+     needed), reach the Silent Archive (AR_0306), retrieve it, then report to
+     Nerat. **Skip optional side quests** (e.g. Stirring Visions) unless
+     needed for the main objective.
    - **Evidence for A Trial of Archons:** Hand-Over-Quill/Fifth Eye testimony
-     already obtained (vs Nerat); gather more vs Nerat/Ashe in Burning Library
-     / Blade Grave / Stone Sea. Then report to Tunon / advance Act 2 to Act 3.
-   - Other Act 2 regions: Blade Grave (*A Broken Chord*), Stone Sea (*Cairn's
-     Final Song*), Lethian's Crossing side quests (*Blood and Bronze*, *On the
-     Hunt*, *Finding a Madman*) if they become available.
-   - Optional: solve Lethian's Crossing Runic Hall (AR_0210) rune-switch
-     puzzle for *Stirring Visions* (switches A-N, globals `0210_puzzle_*` and
-     `0210_line_*`; `object_scripts` on `Rune_Switch_*` / timers to inspect).
+     already obtained (vs Nerat); gather more vs Nerat/Ashe as needed. Then
+     report to Tunon / advance Act 2 to Act 3.
 2. **Before Archon fights:** verify `.\bot.ps1 bridge cheats` (false/false),
    save checkpoint, start `record-video.ps1 -Action Start -Name "<boss>"
    -Fps 8-10`, `focus_camera`, `select_all`, fight with whole party
@@ -263,7 +319,12 @@ session starts. Keep it updated at every major checkpoint.
    sacrifice/peaceful option, attack directly); Bleden Mark at Tunon's Court
    (or Ashweald); Tunon the Adjudicator at Tunon's Court (attack/refuse
    peaceful resolution). Then *The Armies in the North* → ending/credits.
-4. **Commit/push docs + scripts** after each major checkpoint.
+4. **Save-data safety:** never save during a conversation/cutscene; wait for
+   input to settle; verify new saves by zip/saveinfo + `PlayerName` and avoid
+   overwriting; keep older checkpoints (`Sizuka Silence Started`, `Sizuka
+   Library Lower Ruins`, `Sizuka Barrier Objective`). If a save fails to
+   load, move it to temp stash and load the previous good save.
+5. **Commit/push docs + scripts** after each major checkpoint.
 
 ## Tooling / gotchas (updated)
 
